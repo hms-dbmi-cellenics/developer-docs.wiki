@@ -1,23 +1,25 @@
-Everyone
+This page is for new Biomage employees. It lists all essential information to help you easily set up and get started. Some of the instructions are applicable to everyone, while others are only for engineers or bioinformaticians. Please read on and complete the parts that are relevant to you.
+
+For Everyone
 ========
 
-## Corporate account
+## Set up Google account and Biomage email address
 
-We use Google’s Gsuite for managing our organization. You will be able to access Gmail, Google Calendar, Google Drive, Docs, Sheets, Slides, and most other services you would expect from an ordinary Google account.
+We use Google’s Gsuite. You will be able to access Gmail, Google Calendar, Google Drive, Docs, Sheets, Slides, and most other services you would expect from an ordinary Google account.
 
-You should have received access to a Google account with your name and ending in biomage.net, e.g. `marcell@biomage.net`. If not, you should ask Adam to create one for you.
+You should have received access to a Google account with your name and ending in biomage.net, e.g. `marcell@biomage.net`. If not, you should ask Adam (adam@biomage.net) to create one for you.
 
 ## Slack
 
-You should have been invited to our Slack group at https://this-is-biomage.slack.com/ with your Biomage e-mail address. If you have not, make sure you ask the person responsible for your hire to do this for you.
+You should have been invited to our Slack group at https://this-is-biomage.slack.com/ with your Biomage e-mail address. If you have not, ask Adam to invite you.
 
 ## Payroll
-You should have been invited to Xero as an employee. This is where you will be able to see your upcoming payslips and submit timesheets and expense reports if necessary. If not, you should ask #finance on Slack to do this for you.
+You should have been invited to Xero as an employee. This is where you will be able to see your upcoming payslips and submit timesheets and expense reports if necessary. If not, ask for help in #finance on Slack.
 
-Engineers and bioinformaticians
+For Engineers and bioinformaticians
 ===============================
 
-Please follow the required setup steps below to get started with writing code. If, at any point you have questions, feel free to ping #engineering on Slack and we will try to get back as soon as possible.
+Please follow the required setup steps below to get started with writing code. If, at any point you have questions, feel free to ping #engineering on Slack and somebody will help you.
 
 ## Atlassian account
 You will need access to Jira and Confluence. This should have been created for you and you should be able to access both:
@@ -25,7 +27,7 @@ You will need access to Jira and Confluence. This should have been created for y
 * https://biomage.atlassian.net/browse/BIOMAGE
 * https://biomage.atlassian.net/wiki/home
 
-If not, make sure you ask the person responsible for your hire to do this for you.
+If not, ask in Slack and somebody will help you.
 
 ## Python and Node
 You will be using Python and Node to develop applications. To do this, you will need to have them installed on your computer.
@@ -61,9 +63,9 @@ Our projects are mainly developed using Visual Studio Code. To get started, you 
 ## GitHub
 You will need a GitHub account to start coding. Sign up for one if you don’t have one already.
 
-You must also enable two-factor authentication. This can be done under https://github.com/settings/security. You will need this in order to be added to the organization.
+You must also enable two-factor authentication. This can be done under https://github.com/settings/security. You will need this in order to be added to the biomage-ltd organization.
 
-Once done, ask on Slack under #engineering to be on-boarded to GItHub.
+Once you have a Github account with two-factor authentication enabled, write in #engineering Slack channel, specifying your username, so that we can add you to biomage-ltd.
 
 ## Code signing
 For audit purposes all commits pushed to a repository should be signed. This is **not** a requirement but highly encouraged. If you already have code signing set up with GitHub and it is working appropriately, you do not need to do this step.
@@ -71,7 +73,7 @@ For audit purposes all commits pushed to a repository should be signed. This is 
 Otherwise, to set this up, we recommend http://krypt.co/. Follow the instructions at https://krypt.co/developers/ to get started. 
 
 ## Accessing AWS
-You will have been given credentials to access the Biomage AWS cluster. If not, make sure you ping #engineering on Slack to get this sorted. Make sure you specify your role (engineer or bioinformatician) so you get the appropriate credentials.
+You should have been given credentials to access the Biomage AWS account. If not, make sure you ping #engineering on Slack to get this sorted. Make sure you specify your role (engineer or bioinformatician) so you get the appropriate credentials.
 
 You will be given two sets of credentials:
 
@@ -90,7 +92,7 @@ To ease development, you should install the following tools:
 
 * **Lens**: this is a tool for accessing the Kubernetes cluster. You can get it from https://k8slens.dev/.
 * **Medis**: this is a useful tool for connecting to the Redis cache we have deployed. You can get it from luin/medis .
-* **Stoplight Studio**: this is what we use for designing and editing our OpenAPI specs. You can get it from https://stoplight.io/studio/.
+* **Stoplight Studio**: this is what we use for designing and editing our OpenAPI specs for the API. You can get it from https://stoplight.io/studio/.
 
 ## Running InfraMock
 One of the most important things to get set up before writing code is InfraMock, available under https://github.com/biomage-ltd/inframock. This will allow you to spin up a local version of our infrastructure for quick prototyping and development.
