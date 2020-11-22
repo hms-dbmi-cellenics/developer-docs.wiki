@@ -1,4 +1,4 @@
-Here is a diagram of the current design and architecture of the Biomage Single Cell Platform:
+This page presents a diagram of the current design and architecture of the Biomage Single Cell Platform and outlines the function of some of its main components.
 
 ![Architecture Diagram](https://github.com/biomage-ltd/developer-docs/blob/master/architecture_diagram.png)
 
