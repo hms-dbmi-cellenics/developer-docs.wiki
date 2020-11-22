@@ -1,41 +1,49 @@
-The document describes the current architecture of the Biomage Single Cell analysis pipeline. It contains an architecture diagram and describes what each of the components does.
+Here is a diagram of the current design and architecture of the Biomage Single Cell Platform:
 
-# Architecture Diagram
 ![Architecture Diagram](https://github.com/biomage-ltd/developer-docs/blob/master/architecture_diagram.png)
 
 # Components
 
-All main code components are: the UI, the API and the resources needed by workers are deployed via a CI/CD pipeline set up in Gitlab. The EKS cluster, the databases and the SNS topic are deployed via cloudformation templates.
+The main components are: 
+- [UI](https://github.com/biomage-ltd/ui), where is the code for the user interface. 
+- [API](https://github.com/biomage-ltd/api).
+- [worker](https://github.com/biomage-ltd/worker), the backend, here we compute all single cell analysis tasks.
+- [iac](https://github.com/biomage-ltd/iac), where we host the cloud formation for all infrastructure used in the platform.
 
-UI
+### UI
 
-The user interface is written in React and uses the Ant Design component framework and ready components from Vitessce. It communicates with the API via http requests (fetch cell sets) or events (give me an embedding for clusters X and Y).
+The user interface is written in React, redux and uses the [Ant Design](https://ant.design/) component framework, [Vega](https://vega.github.io/vega/docs) and a scatterplot component borrowed by [Vitessce](https://github.com/hubmapconsortium/vitessce). It communicates with the API via http requests (fetch cell sets) or web socket events (give me an embedding for clusters X and Y).
+The UI has an in-browser cache (we use [localforage](https://github.com/localForage/localForage)) to store analysis task results returned from the backend (note: with the exception of cell sets, which are not cached). Each result is kept in the browser cache for 12 hours.
 
-API
+### API
 
-The API is written in Node.js and uses Express, a web application framework with very good support for event-driven applications. The API does “simple” tasks itself (tasks that do not require significant memory resources and only need the data from Dynaomdb) or submits “heavyweight” tasks (tasks that involve manipulation of the Anndata file) to the worker. Task submission to the worker happens by pushing the respective task to the SQS queue associated with the worker. The task is defined in a json format. The API also handles the creation of the worker and the SQS queue by using the Javascript AWS SDK (for the queue) and the Kubernetes API (for the worker).The API receives the results of the completed tasks from the SNS topic and sends them back to the UI using a web socket event.
+The API is written in Node.js and uses Express, a web application framework with very good support for event-driven applications. The API does “simple” tasks itself (tasks that do not require significant memory resources and only need the data from DynaomDb or Redis) or submits “heavyweight” tasks (tasks that involve manipulation of the single cell count matrix file) to the worker. Task submission to the worker happens by pushing the respective task to the SQS queue associated with the worker. The task is defined in a json format. The API also handles the creation of the worker and the SQS queue by using the Javascript AWS SDK (for the queue) and Flux API (for the worker).The API receives the results of the completed tasks from the SNS topic and sends them back to the UI using a web socket event.
+To save on recomputing the same analysis tasks over and over again from the worker, the API uses a Redis cache, where it stores results sent back from the worker. The TTL for each analysis task in Redis is valid for 36 hours.
 
-Worker
+### Worker
 
-The worker is a python module that listens on an SQS queue and picks up work from it. The work involves various data analysis and machine learning tasks like data processing, computing embeddings, etc. The first time when the worker receives a task, it downloads the relevant Anndata file from S3 and loads it in memory. Because Anndata files are usually big, we have set up the worker infrastructure to include nodes that have enough memory. In that way, once the worker has the contents of the Anndata file loaded in memory, it can use them for any subsequent tasks. 
+The worker is composed of two containers: one in Python and one in R. The Python module that listens on an SQS queue and picks up work from it. The work involves various data analysis and machine learning tasks like data processing, computing embeddings, etc. The first time when the worker receives a task, it downloads the relevant single cell count matrix file from S3 to its attached volume and loads it in memory for subsequent uses. Depending on the task type, either the Python or the R container computes the results, and then sends the results back to the API via SNS.
 
-We have one worker per Anndata file. Each worker has its own SQS queue it listens to. 
+There is a 1:1 mapping between workers and experiments. Each worker has its own SQS queue it listens to. 
 
-Deletion of Worker resources is taken care of by the Kubernetes cluster and happens after the worker hasn’t received any tasks for “a while” (currently set for 20 minutes).
+Deletion of Worker resources is taken care of by the Kubernetes cluster and happens after the worker hasn’t received any tasks for “a while” (currently set for 1 hour).
 
-SNS
+### Redis
+We use Redis for caching results between the API and the worker. Redis is a key-value store database and we use an instance that is managed by AWS.
+
+### SNS
 
 This is an AWS managed publish-subscribe topic. Multiple workers connect to this topic and send the results of their finished tasks to it. The API receives these results without the need to poll for them. We haven’t set the SNS topic yet.
 
-SQS
+### SQS
 
 SQS is an AWS managed FIFO queue. It gets deployed dynamically by the API and gets deleted by a resource cleaner that is running in our AWS account.
 
-DynamoDB
+### DynamoDB
 
-This is a key-value store that holds state, for example cell sets. We don’t have a particular schema of what and how will get stored in that database. We need it, because we don’t want to use the Anndata files as a data store.
+This is a key-value store that holds state, that is computed from the worker once and never changes, for example cell sets. We don’t have a particular schema of what and how will get stored in that database.
 
-S3 bucket
+### S3 bucket
 
-This bucket holds all Anndata files available for analysis.
+This bucket holds all count matrix files needed for single cell analysis.
 
