@@ -1,0 +1,27 @@
+## Where to start
+1. Choosing what to work on.
+
+A good place to start is our [Trello board with user requests](https://trello.com/b/zPaytPFR/usability-studies). In there, we log all issues, reported by our users as well as their feature requests and we let them vote on what is most important. Pick a task, assign it to yourself and move it to "in progress" column. If you have any questions and for a technical chat about what is the best approach, message iva@biomage.net or marcell@biomage.net.
+
+2. Fix a bug or improve existing docs.
+
+Make a new card for this in our board: [Trello board with user requests](https://trello.com/b/zPaytPFR/usability-studies). Add @ivababukova from the core development team to the card. Assign it to yourself and move it to "in progress" column.
+
+3. Have an idea about an awesome new feature that is not on the board yet.
+
+How exciting, we are curious to hear more about your idea. Make a new card for this in our board: [Trello board with user requests](https://trello.com/b/zPaytPFR/usability-studies) and add @vickymorrison who is our product owner. She will chat with you more and help you make wireframes if applicable. 
+
+## Definition of D.O.N.E.
+
+In order for a change to be considered as done, it has to comply with all of the items below:
+1. The changes are tested end to end using [inframock](https://github.com/biomage-ltd/inframock). Everything works as expected and the changes implement all requirements listed in the issue. 
+2. Code passes existing unit tests and CI checks.
+3. There are unit tests added to test the new functionality.
+4. All the code is peer reviewed and approved by at least one member of the core development team (currently marcellp or ivababukova).
+5. If the feature entails change of UX, the change is reviewed and approved by Vicky Morrison (vickymorrison) before releasing to production.
+6. Where relevant, operational and developer documentation is updated.
+
+## Raising a Pull Request
+Your change works and complies with the points [1-3] from the definition of Done? If that is the case is time for a pull request! When raising a PR, make sure that:
+1. Provide context on why this change is necessary. Put a link to the Trello card this PR is for and any other information that we need to know.
+2. Assign the PR to a member of the core development team who will review your change.
