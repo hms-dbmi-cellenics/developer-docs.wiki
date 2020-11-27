@@ -97,7 +97,7 @@ To ease development, you should install the following tools:
 ## Running InfraMock
 One of the most important things to get set up before writing code is InfraMock, available under https://github.com/biomage-ltd/inframock. This will allow you to spin up a local version of our infrastructure for quick prototyping and development.
 
-Follow the instructions on the GitHub page to get started.
+Follow the instructions in the Github README.md page for inframock to get started.
 
 
 ## General development
