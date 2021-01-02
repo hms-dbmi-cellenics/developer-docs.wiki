@@ -17,9 +17,9 @@ In order for a change to be considered as done, it has to comply with all of the
 1. The changes are tested end to end using [inframock](https://github.com/biomage-ltd/inframock). Everything works as expected and the changes implement all requirements listed in the issue. 
 2. Code passes existing unit tests and CI checks.
 3. There are unit tests added to test the new functionality.
-4. All the code is peer reviewed and approved by at least one member of the core development team (currently marcellp or ivababukova).
-5. If the feature entails change of UX, the change is reviewed and approved by Vicky Morrison (vickymorrison) before releasing to production.
-6. Where relevant, operational and developer documentation is updated.
+4. Where relevant, operational and developer documentation is updated.
+5. All the code is peer reviewed and approved by at least one member of the core development team (currently marcellp or ivababukova).
+6. If the feature entails change of UX, the change is reviewed and approved by Vicky Morrison (vickymorrison) before releasing to production.
 
 ## Raising a Pull Request
 Your change works and complies with the points [1-3] from the definition of Done? If that is the case is time for a pull request! When raising a PR, make sure that:
