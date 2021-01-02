@@ -1,4 +1,4 @@
-This page is for new Biomage core team contributors. It lists all essential information to help you easily set up and get started. Some of the instructions are applicable to everyone, while others are only for engineers or bioinformaticians. Please read on and complete the parts that are relevant to you.
+This page lists all essential information to help you easily set up and get started. Some of the instructions are applicable to everyone, while others are only for engineers or bioinformaticians. Please read on and complete the parts that are relevant to you.
 
 For Everyone
 ========
