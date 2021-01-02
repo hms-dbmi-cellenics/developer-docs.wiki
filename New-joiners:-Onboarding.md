@@ -100,7 +100,7 @@ Follow the instructions in the Github README.md page for inframock to get starte
 
 
 ## General development
-As a software engineer, you will be working on all parts of the project. To get started, clone all of the repositories below:
+As a software engineer, you will be working on all parts of the project. To get started, clone each of the repositories below and follow the development and setup instructions in its README:
 
 * http://github.com/biomage-ltd/ui
 * http://github.com/biomage-ltd/api
