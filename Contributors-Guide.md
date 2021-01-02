@@ -9,7 +9,7 @@ Make a new card for this in our board: [Trello board with user requests](https:/
 
 3. Have an idea about an awesome new feature that is not on the board yet.
 
-How exciting, we are curious to hear more about your idea. Make a new card for this in our board: [Trello board with user requests](https://trello.com/b/zPaytPFR/usability-studies) and add @vickymorrison who is our product owner. She will chat with you more and help you make wireframes if applicable. 
+How exciting, we want to hear more! Create a new card for this in our board: [Trello board with user requests](https://trello.com/b/zPaytPFR/usability-studies) and add @ vickymorrison who is our product owner. She will chat with you more and help you make wireframes if applicable. 
 
 ## Definition of D.O.N.E.
 
@@ -23,5 +23,5 @@ In order for a change to be considered as done, it has to comply with all of the
 
 ## Raising a Pull Request
 Your change works and complies with the points [1-3] from the definition of Done? If that is the case is time for a pull request! When raising a PR, make sure that:
-1. Provide context on why this change is necessary. Put a link to the Trello card this PR is for and any other information that we need to know.
+1. Follow the auto-generated instructions on your PR description - add all necessary information, complete all compulsory actions.
 2. Assign the PR to a member of the core development team who will review your change.
