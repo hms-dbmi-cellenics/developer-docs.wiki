@@ -1,4 +1,4 @@
-This page is for new Biomage employees. It lists all essential information to help you easily set up and get started. Some of the instructions are applicable to everyone, while others are only for engineers or bioinformaticians. Please read on and complete the parts that are relevant to you.
+This page is for new Biomage core team contributors. It lists all essential information to help you easily set up and get started. Some of the instructions are applicable to everyone, while others are only for engineers or bioinformaticians. Please read on and complete the parts that are relevant to you.
 
 For Everyone
 ========
@@ -21,11 +21,10 @@ For Engineers and bioinformaticians
 
 Please follow the required setup steps below to get started with writing code. If, at any point you have questions, feel free to ping #engineering on Slack and somebody will help you.
 
-## Atlassian account
-You will need access to Jira and Confluence. This should have been created for you and you should be able to access both:
+## Jira account
+You will need access to Jira. This should have been created for you and you should be able to access our Jira board:
 
 * https://biomage.atlassian.net/browse/BIOMAGE
-* https://biomage.atlassian.net/wiki/home
 
 If not, ask in Slack and somebody will help you.
 
