@@ -48,16 +48,16 @@ You will also need to install the latest version of Docker Compose. You can do t
     $ pip3 install -U docker-compose
 
 ## Visual Studio Code
-Our projects are mainly developed using Visual Studio Code. To get started, you will have to get it installed from https://code.visualstudio.com/download. Once installed, the following extensions need to be installed as well:
+Our projects are mainly developed using Visual Studio Code. To get started, you will have to get it installed from https://code.visualstudio.com/download. Once installed, the following extensions from the [Visual Studio Marketplace](https://marketplace.visualstudio.com) need to be installed as well:
 
-* Debugger for Chrome (msjsdiag.debugger-for-chrome`)
+* Debugger for Chrome (`msjsdiag.debugger-for-chrome`)
 * Docker (`ms-azuretools.vscode-docker`)
 * ESLint (`dbaeumer.vscode-eslint`)
 * Live Share (`ms-vsliveshare.vsliveshare`)
 * Python (`ms-python.python`)
-* Remote - Containers (`ms-vscode-remote.remote-containersPreview`)
-* Remote - SSH (`ms-vscode-remote.remote-sshPreview`)
-* YAML (`redhat.vscode-yamlPreview`)
+* Remote - Containers (`ms-vscode-remote.remote-containers`)
+* Remote - SSH (`ms-vscode-remote.remote-ssh`)
+* YAML (`redhat.vscode-yaml`)
 
 ## GitHub
 You will need a GitHub account to start coding. Sign up for one if you don’t have one already.
