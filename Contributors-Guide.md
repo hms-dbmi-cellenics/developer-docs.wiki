@@ -29,6 +29,6 @@ Your change works and complies with the points [1-4] from the definition of Done
 ## Development Environment
 The following versions of runtime and programming languages are currently used on our development (as of 29 Jan 2021) : 
 
-Python 3.7 - Worker
-R 4.0.2 - Worker
-Node 13.12.0 - API & UI
+- Python 3.7 - Worker
+- R 4.0.2 - Worker
+- Node 13.12.0 - API & UI
