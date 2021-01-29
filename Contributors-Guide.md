@@ -31,4 +31,4 @@ The following versions of runtime and programming languages are currently used o
 
 - Python 3.7 - Worker
 - R 4.0.2 - Worker
-- Node 13.12.0 - API & UI
+- Node 13.12.0 - API
