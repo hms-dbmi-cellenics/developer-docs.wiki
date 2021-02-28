@@ -31,7 +31,7 @@ If not, ask in Slack and somebody will help you.
 ## Python and Node
 You will be using Python and Node to develop applications. To do this, you will need to have them installed on your computer.
 
-For macOS users, the easiest way to do this is to use Homebrew as your package manager. Get it from https://brew.sh/. For Linux users, you can use your package manager to install Python and Node. Make sure you have at least Python 3.8 and Node 14.3.
+For macOS users, the easiest way to do this is to use Homebrew as your package manager. Get it from https://brew.sh/. For Linux users, you can use your package manager to install Python and Node. Make sure you have the versions specified in https://github.com/biomage-ltd/developer-docs/wiki/Contributors-Guide#development-environment.
 
 ## Docker
 A substantial portion of the development happens inside containers. To get started, you will need to download and install Docker. Instructions can be found at https://docs.docker.com/get-docker/. 
