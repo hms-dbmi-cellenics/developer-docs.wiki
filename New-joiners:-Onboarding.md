@@ -90,7 +90,7 @@ Engineers
 To ease development, you should install the following tools:
 
 * **Lens**: this is a tool for accessing the Kubernetes cluster. You can get it from https://k8slens.dev/.
-* **Medis**: this is a useful tool for connecting to the Redis cache we have deployed. You can get it from luin/medis .
+* **Medis**: this is a useful tool for connecting to the Redis cache we have deployed. You can get it from https://github.com/luin/medis.
 * **Stoplight Studio**: this is what we use for designing and editing our OpenAPI specs for the API. You can get it from https://stoplight.io/studio/.
 
 ## Running InfraMock
