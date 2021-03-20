@@ -20,3 +20,31 @@ The Cellscope technology stack should:
 
 * __come together nicely__: The paradigms above already encompass this somewhat: AWS-native, clud-native and popular tools are often easy to integrate and work with, but sometimes different tools integrate with existing infrastructure in a better, more coherent way. If this happens, use the technology that will integrate better into the existing system.
 
+Directory
+---------
+
+Almost all of the Cellscope stack is managed using an [Infrastructure as Code](https://en.wikipedia.org/wiki/Infrastructure_as_code) paradigm. Resources are typically defined using configuration files that are modified in a pull request, and applied to the system using Continuous Deployment when the request is approved and merged. This serves as a resource for engineers looking to find the definitions to certain resources:
+
+### Deploying Cellscope
+
+Almost the entirety of Biomage can be brought up from scratch using Continuous Deployment. The action [Deploy Biomage infrastruture](https://github.com/biomage-ltd/iac/actions/workflows/deploy-infra.yaml) is responsible for this task. This must be manually triggered by someone with administrator/root access to the cluster for any changes to be applied. The exact pipeline is found at [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml). The file is a GitHub actions configuration and documentation for it is found [here](https://docs.github.com/en/actions). PRs to this file will be approved and merged in by someone with root rights to AWS.
+
+### Kubernetes cluster settings
+
+Kubernetes is managed using [eksctl](https://docs.aws.amazon.com/eks/latest/userguide/getting-started-eksctl.html). The cluster configuration file is located under [iac at cf/cluster.yaml](https://github.com/biomage-ltd/iac/blob/master/infra/cluster.yaml), and includes things like the number of nodes deployed, their size, the type of AWS technologies to enable on the cluster, etc. Changes can be made and a PR created, which must be merged in and approved with someone with root rights to the AWS account.
+
+### AWS resources
+
+AWS resources, such as S3 buckets, queues, tables, etc., are stored under [iac/cf/*](https://github.com/biomage-ltd/iac/tree/master/cf) as [CloudFormation](https://aws.amazon.com/cloudformation/) files. All CloudFormation files must have a mandatory `Environment` parameter, which can be either `development`, `staging`, or `production`. Changes made to these files can be submitted as a PR. When they are merged in, a GitHub action under [iac/.github/workflows/deploy-changed-cf.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-changed-cf.yaml) deploys them to AWS on both environments. In addition, this action is also run in a dry-run mode when the merge request is created on any file under `iac/cf/*` to verify the file.
+
+### AWS permissions for developers
+
+Access to AWS resources at Biomage is managed using [CloudFormation](https://aws.amazon.com/cloudformation/). Files of the format `iac/cf/*-access-group.yaml` are used to define groups with certain permissions that are applied to employees. For example, the engineer roles are found at [iac/cf/developer-access-group.yaml](https://github.com/biomage-ltd/iac/blob/master/cf/developer-access-group.yaml). They behave exactly like any other [AWS resource](#aws-resources).
+
+### AWS permissions for code in staging/production
+
+AWS permissions work slightly different for Kubernetes resources such as code running in the Kubernetes cluster in production. These use an AWS facility called IAM Roles for Service Accounts (IRSA), and are found under `iac/cf/irsa-*-role.yaml`, where `*` is the name of the repository where code is running from.
+
+More information about IRSA can be found [here](https://docs.aws.amazon.com/eks/latest/userguide/create-service-account-iam-policy-and-role.html) and [here](https://docs.aws.amazon.com/eks/latest/userguide/specify-service-account-role.html).
+
+For example, the rights granted to the api service running in staging or production is found at [iac/cf/irsa-api-role.yaml](https://github.com/biomage-ltd/iac/blob/master/cf/irsa-api-role.yaml). As a general rule, services are run using service accounts named `deployment-runner`, and therefore the accounts the role apply to are of the format `system:serviceaccount:api-*:deployment-runner`, as seen in the file. Everything else related to [AWS resources](#aws-resources) still applies.
