@@ -19,3 +19,4 @@ The Cellscope technology stack should:
 * __put user experience first__: Existing tools will often have bad performance or unacceptable drawbacks when it comes to serving an interactive application with large data sets. When choosing a piece of infrastructure, remember to understand the needs of the user and put their needs first. It is better to design a system that is more complicated but provides a better experience for the end user in a critical part of the system.
 
 * __come together nicely__: The paradigms above already encompass this somewhat: AWS-native, clud-native and popular tools are often easy to integrate and work with, but sometimes different tools integrate with existing infrastructure in a better, more coherent way. If this happens, use the technology that will integrate better into the existing system.
+
