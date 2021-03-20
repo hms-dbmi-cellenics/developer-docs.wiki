@@ -49,7 +49,7 @@ More information about IRSA can be found [here](https://docs.aws.amazon.com/eks/
 
 For example, the rights granted to the api service running in staging or production is found at [iac/cf/irsa-api-role.yaml](https://github.com/biomage-ltd/iac/blob/master/cf/irsa-api-role.yaml). As a general rule, services are run using service accounts named `deployment-runner`, and therefore the accounts the role apply to are of the format `system:serviceaccount:api-*:deployment-runner`, as seen in the file. Everything else related to [AWS resources](#aws-resources) still applies.
 
-### Kubernetes permissions for developers, IAM roles, etc.
+### Kubernetes permissions for users and AWS resources
 
 Kubernetes has a different permissions system than AWS and the two interoperate rather poorly. In order to give a certain IAM user or IAM role certain permissions to perform actions on Kubernetes, such as connect to Kubernetes, create resources, read logs, etc., AWS uses [IAM Identity Mappings](https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html). These are rights *granted on the Kubernetes cluster* to *AWS users and roles*, and require special setup. We use eksctl and its [identity mappings support](https://eksctl.io/usage/iam-identity-mappings/).
 
