@@ -92,3 +92,6 @@ For example, [this](https://github.com/biomage-ltd/worker/commit/9985ae28463678c
 * `242905224710.dkr.ecr.eu-west-1.amazonaws.com/worker:refs-heads-master-9985ae28463678cad185c288ff26153c0d2a712d-python`
 * `242905224710.dkr.ecr.eu-west-1.amazonaws.com/worker:refs-heads-master-9985ae28463678cad185c288ff26153c0d2a712d-python-builder`
 
+### Details of code running in staging/production
+
+TBA
