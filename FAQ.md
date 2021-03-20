@@ -1,1 +1,0 @@
-A page for documenting answers of frequently asked questions
