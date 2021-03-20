@@ -27,7 +27,9 @@ Almost all of the Cellscope stack is managed using an [Infrastructure as Code](h
 
 ### Deploying Cellscope
 
-Almost the entirety of Biomage can be brought up from scratch using Continuous Deployment. The action [Deploy Biomage infrastruture](https://github.com/biomage-ltd/iac/actions/workflows/deploy-infra.yaml) is responsible for this task. This must be manually triggered by someone with administrator/root access to the cluster for any changes to be applied. The exact pipeline is found at [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml). The file is a GitHub actions configuration and documentation for it is found [here](https://docs.github.com/en/actions). PRs to this file will be approved and merged in by someone with root rights to AWS.
+Almost the entirety of Biomage can be brought up from scratch using Continuous Deployment. The action [Deploy Biomage infrastruture](https://github.com/biomage-ltd/iac/actions/workflows/deploy-infra.yaml) is responsible for this task. This must be manually triggered by someone with administrator/root access to the cluster for any changes to be applied.
+
+The exact pipeline is found at [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml). The file is a GitHub actions configuration and documentation for it is found [here](https://docs.github.com/en/actions). PRs to this file will be approved and merged in by someone with root rights to AWS.
 
 ### Kubernetes cluster settings
 
@@ -36,6 +38,8 @@ Kubernetes is managed using [eksctl](https://docs.aws.amazon.com/eks/latest/user
 ### AWS resources
 
 AWS resources, such as S3 buckets, queues, tables, etc., are stored under [iac/cf/*](https://github.com/biomage-ltd/iac/tree/master/cf) as [CloudFormation](https://aws.amazon.com/cloudformation/) files. All CloudFormation files must have a mandatory `Environment` parameter, which can be either `development`, `staging`, or `production`. Changes made to these files can be submitted as a PR. When they are merged in, a GitHub action under [iac/.github/workflows/deploy-changed-cf.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-changed-cf.yaml) deploys them to AWS on both environments. In addition, this action is also run in a dry-run mode when the merge request is created on any file under `iac/cf/*` to verify the file.
+
+There are also certain "stationary" AWS resources that cannot be managed in such a manner and a [re-deploy](#deploying-cellscope) is necessary. These are found under `iac/infra/cf-*.yaml`. This includes a secret key used to send sensitive information to GitHub Actions publicly at [iac/infra/cf-iac-secret-key.yaml](https://github.com/biomage-ltd/iac/blob/master/infra/cf-iac-secret-key.yaml). These are deployed using steps created in [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml) and as such changes to them need to be applied by [re-deploying](#deploying-cellscope) Cellscope.
 
 ### AWS permissions for developers
 
