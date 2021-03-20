@@ -64,3 +64,31 @@ __For IAM users such as developers__: The files [iac/infra/cluster_admins_produc
 When approved, Cellscope must be [re-deployed](#deploying-cellscope). As seen in that directory entry, the GitHub action under [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml) is deployed, where steps `update-identitymapping-admin` and `update-identitymapping` deal with reading the files and adding these users to the list as administrators.
 
 __For IAM roles such as AWS Step Function executions, EC2 instances, etc.__: Access to cluster can be managed by directly editing [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml) and [re-deploying](#deploying-cellscope). See step `add-state-machine-role` that adds the IAM role `state-machine-role-[staging/production]` certain rights.
+
+### Docker images
+
+Docker images can be found in AWS ECR at [https://eu-west-1.console.aws.amazon.com/ecr/]. Each GitHub repository has a corresponding ECR repository where images from builds are pushed. For example, the [ui](https://github.com/biomage-ltd/ui) repository on GitHub has a corresponding [ECR registry](https://eu-west-1.console.aws.amazon.com/ecr/repositories/private/242905224710/ui?region=eu-west-1), and images can be pulled using Docker from `242905224710.dkr.ecr.eu-west-1.amazonaws.com`, where `242905224710` is the account ID for the AWS account.
+
+Images use immutable tags and therefore there is no `latest` tag. Images are tagged according to the following scheme:
+
+* the fully resolved Git ref, with all slashes (`/`) replaced by dashes (`-`)
+* a dash (`-`)
+* followed by the commit's full checksum.
+
+Thus, to find the image created by [this](https://github.com/biomage-ltd/ui/commit/b531d371bd79c64439e76769dfb49cccd4d14fc6) commit, we note that:
+
+* the repository name is `ui`
+* the commit was pushed to `master`, the fully qualified ref being `refs/heads/master`
+* the commit's checksum is `b531d371bd79c64439e76769dfb49cccd4d14fc6`.
+
+Therefore, the image can be found under the tag `refs-heads-master-b531d371bd79c64439e76769dfb49cccd4d14fc6` in the AWS console and can be fetched using the image URL `http://242905224710.dkr.ecr.eu-west-1.amazonaws.com/ui:refs-heads-master-b531d371bd79c64439e76769dfb49cccd4d14fc6`.
+
+Some repositories, such as [worker](https://github.com/biomage-ltd/worker) and [pipelines](https://github.com/biomage-ltd/pipeline) create multiple images during the build process. These are tagged in a similar way, except additional text is appended to the end of the tag following a dash (`-`).
+
+For example, [this](https://github.com/biomage-ltd/worker/commit/9985ae28463678cad185c288ff26153c0d2a712d) commit produced four individual images, called:
+
+* `242905224710.dkr.ecr.eu-west-1.amazonaws.com/worker:refs-heads-master-9985ae28463678cad185c288ff26153c0d2a712d-r`
+* `242905224710.dkr.ecr.eu-west-1.amazonaws.com/worker:refs-heads-master-9985ae28463678cad185c288ff26153c0d2a712d-r-builder`
+* `242905224710.dkr.ecr.eu-west-1.amazonaws.com/worker:refs-heads-master-9985ae28463678cad185c288ff26153c0d2a712d-python`
+* `242905224710.dkr.ecr.eu-west-1.amazonaws.com/worker:refs-heads-master-9985ae28463678cad185c288ff26153c0d2a712d-python-builder`
+
