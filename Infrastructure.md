@@ -27,13 +27,15 @@ Almost all of the Cellscope stack is managed using an [Infrastructure as Code](h
 
 ### Deploying Cellscope
 
-Almost the entirety of Biomage can be brought up from scratch using Continuous Deployment. The action [Deploy Biomage infrastruture](https://github.com/biomage-ltd/iac/actions/workflows/deploy-infra.yaml) is responsible for this task. This must be manually triggered by someone with administrator/root access to the cluster for any changes to be applied.
+Almost the entirety of Biomage can be brought up from scratch using Continuous Deployment. The action [Deploy Biomage infrastruture](https://github.com/biomage-ltd/iac/actions/workflows/deploy-infra.yaml) is responsible for this task. This must be manually triggered by someone with administrator/root access to the cluster for any changes to be applied. Deploying is non-destructive and so can be done as much as desired.
 
 The exact pipeline is found at [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml). The file is a GitHub actions configuration and documentation for it is found [here](https://docs.github.com/en/actions). PRs to this file will be approved and merged in by someone with root rights to AWS.
 
 ### Kubernetes cluster settings
 
 Kubernetes is managed using [eksctl](https://docs.aws.amazon.com/eks/latest/userguide/getting-started-eksctl.html). The cluster configuration file is located under [iac at cf/cluster.yaml](https://github.com/biomage-ltd/iac/blob/master/infra/cluster.yaml), and includes things like the number of nodes deployed, their size, the type of AWS technologies to enable on the cluster, etc. Changes can be made and a PR created, which must be merged in and approved with someone with root rights to the AWS account.
+
+Note: per the eksctl documentation, node groups are immutable. If you want to change the node group type, storage size, or any other property, you must delete the old node group from the configuration, and add a new one with a different name. eksctl will then appropriately drain and set up node groups.
 
 ### AWS resources
 
@@ -57,6 +59,8 @@ For example, the rights granted to the api service running in staging or product
 
 Kubernetes has a different permissions system than AWS and the two interoperate rather poorly. In order to give a certain IAM user or IAM role certain permissions to perform actions on Kubernetes, such as connect to Kubernetes, create resources, read logs, etc., AWS uses [IAM Identity Mappings](https://docs.aws.amazon.com/eks/latest/userguide/add-user-role.html). These are rights *granted on the Kubernetes cluster* to *AWS users and roles*, and require special setup. We use eksctl and its [identity mappings support](https://eksctl.io/usage/iam-identity-mappings/).
 
-__For IAM users such as developers__: The files [iac/infra/cluster_admins_production](https://github.com/biomage-ltd/iac/blob/master/infra/cluster_admins_production), [iac/infra/cluster_admins_staging](https://github.com/biomage-ltd/iac/blob/master/infra/cluster_admins_staging), [iac/infra/cluster_users](https://github.com/biomage-ltd/iac/blob/master/infra/cluster_users) contain names of IAM users who have respective rights on the cluster. These files can be modified and a PR raised for them. When approved, Cellscope must be [re-deployed](#deploying-cellscope). As seen in that directory entry, the GitHub action under [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml) is deployed, where steps `update-identitymapping-admin` and `update-identitymapping` deal with reading the files and adding these users to the list as administrators.
+__For IAM users such as developers__: The files [iac/infra/cluster_admins_production](https://github.com/biomage-ltd/iac/blob/master/infra/cluster_admins_production), [iac/infra/cluster_admins_staging](https://github.com/biomage-ltd/iac/blob/master/infra/cluster_admins_staging), [iac/infra/cluster_users](https://github.com/biomage-ltd/iac/blob/master/infra/cluster_users) contain names on each line of IAM users who have respective rights on the cluster. These files can be modified and a PR raised for them. Note: the file must end with a newline character.
+
+When approved, Cellscope must be [re-deployed](#deploying-cellscope). As seen in that directory entry, the GitHub action under [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml) is deployed, where steps `update-identitymapping-admin` and `update-identitymapping` deal with reading the files and adding these users to the list as administrators.
 
 __For IAM roles such as AWS Step Function executions, EC2 instances, etc.__: Access to cluster can be managed by directly editing [iac/.github/workflows/deploy-infra.yaml](https://github.com/biomage-ltd/iac/blob/master/.github/workflows/deploy-infra.yaml) and [re-deploying](#deploying-cellscope). See step `add-state-machine-role` that adds the IAM role `state-machine-role-[staging/production]` certain rights.
