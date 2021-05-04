@@ -36,7 +36,7 @@ For macOS users, the easiest way to do this is to use Homebrew as your package m
 ## Docker
 A substantial portion of the development happens inside containers. To get started, you will need to download and install Docker. Instructions can be found at https://docs.docker.com/get-docker/. 
 
-After installation, if you are running on macOS or Windows, you will need to increase the memory limit of the virtual machine that Docker runs in. This can be found under Docker Desktop’s settings/preferences menu. Make sure you allocate at least 8 GB of RAM to your virtual machine.
+After installation, if you are running on macOS or Windows, you will need to increase the memory limit of the virtual machine that Docker runs in. This can be found under Docker Desktop’s settings/preferences menu. Here is a screenshot of the resources setup that we use and works: https://github.com/biomage-ltd/developer-docs/blob/master/recommended_docker_setup.png 
 
 If your computer does not have enough memory to do this (min. 16 GB recommended), or you run Linux and your computer does not have enough system memory, ask at #engineering on Slack and we will set you up with a remote server for development if absolutely necessary.
 
