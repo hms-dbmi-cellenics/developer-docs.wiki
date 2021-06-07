@@ -1,3 +1,7 @@
+# Create a new release
+
+## Overview
+
 Follow these steps to create a new release. The high-level flow of a release is as follows:
 
 1. Create a release branch & PR for each system
@@ -8,7 +12,9 @@ Follow these steps to create a new release. The high-level flow of a release is 
     * This step will open PRs to merge `master` the branch back into `develop`.
 6. Approve & merge those PRs named `Merge master into dev branch` to finish the release by updating `develop`. 
 
-Detailed steps to create example `0.0.1` release.
+## Detailed steps
+
+Follow hese steps to create sample `0.0.1` release. Replace version `0.0.1` accordingly to create other versions. Release version numbers should follow [semantic versioning](https://semver.org/)
 
 1. For every system (`ui`, `api`, `pipeline` & `worker`) trigger the gitHub action **Create a new release** with version parameter `0.0.1`
 2. Wait for all PRs to be available in `iac` then:
