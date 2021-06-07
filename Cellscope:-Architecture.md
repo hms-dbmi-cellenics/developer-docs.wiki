@@ -50,7 +50,16 @@ This is a key-value store that holds state, that is computed from the worker onc
 This bucket holds all count matrix files needed for single cell analysis.
 
 # Main modules and their architecture
+
+### Data Management
+
 ![Data Management](https://github.com/biomage-ltd/developer-docs/blob/master/diagrams/DataManagement.png)
+
+### Data Processing
+
 ![Data Processing](https://github.com/biomage-ltd/developer-docs/blob/master/diagrams/DataProcessing.png)
+
+### Data Exploration and Plots and Tables
+
 ![Data Exploration and Plots and Tables](https://github.com/biomage-ltd/developer-docs/blob/master/diagrams/DataExploration.png)
 
