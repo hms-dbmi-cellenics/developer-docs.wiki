@@ -1,23 +1,25 @@
-This page presents a diagram of the current design and architecture of the Biomage Single Cell Platform and outlines the function of some of its main components.
+This page explains in high level detail what the main components of Cellscope are and the architecture of each of its modules.
 
-![Architecture Diagram](https://github.com/biomage-ltd/developer-docs/blob/master/architecture_diagram.png)
+# Main Components
+Cellscope runs fully in the cloud and is built on top of AWS services. Here are its main parts:
 
-# Components
-
-The main components are: 
 - [UI](https://github.com/biomage-ltd/ui), where is the code for the user interface. 
 - [API](https://github.com/biomage-ltd/api).
-- [worker](https://github.com/biomage-ltd/worker), the backend, here we compute all single cell analysis tasks.
+- [worker](https://github.com/biomage-ltd/worker), the backend, here we compute all single cell analysis tasks. Used in Data Exploration and Plots and Tables modules.
+- [pipeline](https://github.com/biomage-ltd/pipeline), the code executed by the state machines. Used for Data Management and Data Processing.
 - [iac](https://github.com/biomage-ltd/iac), where we host the cloud formation for all infrastructure used in the platform.
+- AWS S3 buckets. 
+- AWS DynamoDB tables. 
+- AWS Step Functions state machines.
 
 ### UI
 
 The user interface is written in React, redux and uses the [Ant Design](https://ant.design/) component framework, [Vega](https://vega.github.io/vega/docs) and a scatterplot component borrowed by [Vitessce](https://github.com/hubmapconsortium/vitessce). It communicates with the API via http requests (fetch cell sets) or web socket events (give me an embedding for clusters X and Y).
-The UI has an in-browser cache (we use [localforage](https://github.com/localForage/localForage)) to store analysis task results returned from the backend (note: with the exception of cell sets, which are not cached). Each result is kept in the browser cache for 12 hours.
+The UI has an in-browser cache (we use [localforage](https://github.com/localForage/localForage)) to store analysis task results returned from the backend. Each result is kept in the browser cache for 12 hours.
 
 ### API
 
-The API is written in Node.js and uses Express, a web application framework with very good support for event-driven applications. The API does “simple” tasks itself (tasks that do not require significant memory resources and only need the data from DynaomDb or Redis) or submits “heavyweight” tasks (tasks that involve manipulation of the single cell count matrix file) to the worker. Task submission to the worker happens by pushing the respective task to the SQS queue associated with the worker. The task is defined in a json format. The API also handles the creation of the worker and the SQS queue by using the Javascript AWS SDK (for the queue) and Flux API (for the worker).The API receives the results of the completed tasks from the SNS topic and sends them back to the UI using a web socket event.
+The API is written in Node.js and uses Express, a web application framework with very good support for event-driven applications. The API does “simple” tasks itself (tasks that do not require significant memory resources and only need the data from DynamoDB or Redis or the S3 results buckets) or submits “heavyweight” tasks (tasks that involve manipulation of the single cell count matrix file) to the worker. Task submission to the worker happens by pushing the respective task to the SQS queue associated with the worker. The task is defined in a json format. The API also handles the creation of the worker and the SQS queue by using the Javascript AWS SDK (for the queue) and Flux API (for the worker).The API receives the results of the completed tasks from the SNS topic and sends them back to the UI using a web socket event.
 To save on recomputing the same analysis tasks over and over again from the worker, the API uses a Redis cache, where it stores results sent back from the worker. The TTL for each analysis task in Redis is valid for 36 hours.
 
 ### Worker
@@ -46,4 +48,9 @@ This is a key-value store that holds state, that is computed from the worker onc
 ### S3 bucket
 
 This bucket holds all count matrix files needed for single cell analysis.
+
+# Main modules and their architecture
+![Data Management](https://github.com/biomage-ltd/developer-docs/blob/master/diagrams/DataManagement.png)
+![Data Processing](https://github.com/biomage-ltd/developer-docs/blob/master/diagrams/DataProcessing.png)
+![Data Exploration and Plots and Tables](https://github.com/biomage-ltd/developer-docs/blob/master/diagrams/DataExploration.png)
 
