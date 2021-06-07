@@ -1,0 +1,21 @@
+Follow these steps to create a new release. The high-level flow of a release is as follows:
+
+1. Create a release branch & PR for each system
+2. Stage the release candidate
+3. Run integration tests
+4. Test the release candidate manually
+5. Merge the release into `master` branch by approving & merging the release candidates' PRs.
+    * This step will open PRs to merge `master` the branch back into `develop`.
+6. Approve & merge those PRs named `Merge master into dev branch` to finish the release by updating `develop`. 
+
+Detailed steps to create example `0.0.1` release.
+
+1. For every system (`ui`, `api`, `pipeline` & `worker`) trigger the gitHub action **Create a new release** with version parameter `0.0.1`
+2. Wait for all PRs to be available in `iac` then:
+    * Run `biomage stage ui/release-0.0.1 api/release-0.0.1 pipeline/release-0.0.1 worker/release-0.0.1`
+    * Name the staging env `0.0.1` so the rc is available under `https://ui-0.0.1.scp-staging.biomage.net/`
+3. TBD
+4. Go to `https://ui-0.0.1.scp-staging.biomage.net/`
+5. For every system approve & merge the PRs called `Release version 0.0.1`
+6. For every system approve & merge the PRs called `Merge master into dev branch`
+
