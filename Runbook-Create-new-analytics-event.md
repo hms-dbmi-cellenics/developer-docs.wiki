@@ -24,6 +24,8 @@ In order to illustrate the process we will create a new event called `analysis_l
       )
     },
 ```
+More info about GA data layer [here](https://developers.google.com/tag-manager/devguide)
+
 * Call this function wherever the event should be triggered. In our example, it will be called whenever the `Launch Analysis` button is clicked. We will add the following call to wherever the button is triggered.
 `this.$store.dispatch('trackAnalysisLaunched')`
 
