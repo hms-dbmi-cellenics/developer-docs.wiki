@@ -11,7 +11,7 @@ Follow these steps to create a new release. The high-level flow of a release is 
 5. Any fixes should branch from & be merged into the `release` branch **not** `develop`. Otherwise, the staged release environment won't be updated.
 5. Merge the release into `master` branch by approving & merging **with rebase** the release candidates' PRs.
     * This step will open PRs to merge `master` the branch back into `develop`.
-6. Approve & merge those PRs named `Merge master into dev branch` to finish the release by updating `develop`. 
+6. Approve & merge those PRs named `Merge master into dev branch` **with rebase** to finish the release by updating `develop`. 
 
 ## Detailed steps
 
