@@ -23,6 +23,6 @@ Follow these steps to create sample `0.0.1` release. Replace version `0.0.1` acc
     * Name the staging env `v001` so the rc is available under `https://ui-v001.scp-staging.biomage.net/`
 3. TBD
 4. Go to `https://ui-0.0.1.scp-staging.biomage.net/`
-5. For every system approve & merge the PRs called `Release version 0.0.1`
-6. For every system approve & merge the PRs called `Merge master into dev branch`
+5. For every system approve & **rebase & merge** the PRs called `Release version 0.0.1`
+6. For every system approve & **rebase & merge** the PRs called `Merge master into dev branch`
 
