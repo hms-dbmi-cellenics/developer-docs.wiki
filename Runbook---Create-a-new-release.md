@@ -2,27 +2,21 @@
 
 ## Overview
 
-Follow these steps to create a new release. The high-level flow of a release is as follows:
+The releases are created by using Github's Release method. Whenever a new release is created, the CI script picks it up and deploys it into [IAC releases folder](https://github.com/biomage-ltd/iac/tree/master/releases/production). Currently, before creating a release the testing will be conducted on `develop` environment so there is no need to stage anything else. The flow to make a releases is to first test everything in `develop` and check the integration tests. Once the testing is finished, just tag all the repos to be released. In the end, apply any available migrations.
 
-1. Create a release branch & PR for each system
-2. Stage the release candidate
-3. Run integration tests
-4. Test the release candidate manually
-5. Any fixes should branch from & be merged into the `release` branch **not** `develop`. Otherwise, the staged release environment won't be updated.
-5. Merge the release into `master` branch by approving & merging **with rebase** the release candidates' PRs.
-    * This step will open PRs to merge `master` the branch back into `develop`.
-6. Approve & merge those PRs named `Merge master into dev branch` **with rebase** to finish the release by updating `develop`. 
-
-## Detailed steps
-
-Follow these steps to create sample `0.0.1` release. Replace version `0.0.1` accordingly to create other versions. Release version numbers should follow [semantic versioning](https://semver.org/)
-
-1. For every system (`ui`, `api`, `pipeline` & `worker`) trigger the gitHub action **Create a new release** with version parameter `0.0.1`
-2. Wait for all PRs to be available in `iac` then:
-    * Run `biomage stage ui/release-0.0.1 api/release-0.0.1 pipeline/release-0.0.1 worker/release-0.0.1`
-    * Name the staging env `v001` so the rc is available under `https://ui-v001.scp-staging.biomage.net/`
-3. TBD
-4. Go to `https://ui-001.scp-staging.biomage.net/`
-5. For every system approve & **rebase & merge** the PRs called `Release version 0.0.1`
-6. For every system approve & **rebase & merge** the PRs called `Merge master into dev branch`
-
+1. Make sure the integration tests pass.
+    a. If there are new merges since the last nightly test run the integration tests manually by:
+    b. Go to https://github.com/biomage-ltd/testing/actions/workflows/run-e2e.yaml
+    c. Trigger the workflow setting the branch to `master` and the environment to `staging`.
+2. Test the `develop` environment (https://ui-default.scp-staging.biomage.net/) manually following [this document](https://docs.google.com/document/d/1i06fYeseTdjOhex-MVsdno8ReMbvksMBjIVIiZLWoWI/edit?usp=sharing)
+3. If everything is OK proceed to release 
+4. Nex steps should be done for each repo. UI repo is used as example.
+5. Go to https://github.com/biomage-ltd/ui/releases
+6. Click draft new release.
+7. Decide a new release number following [semantic versioning](https://semver.org/)
+8. Set both the `tag version` and `title` to the new release number.
+9. Add a short description of the new release.
+10. Publish the release. It will trigger a github workflow to deploy them into IAC. 
+12. Go to https://github.com/biomage-ltd/ui/actions and check that every github workflow finishes correctly.
+13. Check that the new release is available in https://github.com/biomage-ltd/iac/tree/master/releases/production
+14. For the UI / API go to Lens & check that the pods are updated to the last release.
