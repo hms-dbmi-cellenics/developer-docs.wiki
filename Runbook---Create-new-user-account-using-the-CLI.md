@@ -1,6 +1,6 @@
 The preferred way to create accounts is using the website. Using the website, the user will receive an email to confirm his account email. If you need to create it beforehand without the user's input you can either use the CLI or aws console. 
 
-**Note** do not create accounts using aws console because there is no way to either 1) add the user name during the account creation 2) modify the account once created to add the user name. **The platform will crash on login for accounts without username**.
+**Note** do not create accounts using aws console because there is no way to 1) add the user name during the account creation 2) modify the account once created to add the user name. **The platform will crash on login for accounts without username**.
 
 # CLI
 
@@ -21,10 +21,19 @@ echo ${PASSWORD}
 aws cognito-idp admin-create-user \
     --user-pool-id "${COGNITO_PRODUCTION_POOL_ID}"  \
     --username "${EMAIL}" \
+    --message-action "SUPPRESS" \ # do not send an email to the user with the password
     --user-attributes "Name=email,Value=${EMAIL}" "Name=name,Value=${USERNAME}" "Name=email_verified,Value=true"
+
 # set permanent password to allow us to log in without notifying user
 aws cognito-idp admin-set-user-password \
     --user-pool-id $COGNITO_PRODUCTION_POOL  \
     --username "${USERNAME}" \
     --password "${PASSWORD}" --permanent
+```
+2. Update user data or whatever needed.
+```
+aws cognito-idp admin-set-user-password \
+    --user-pool-id ${COGNITO_PRODUCTION_POOL}  \
+    --username "${EMAIL}" \
+    --password "${PASSWORD}"
 ```
