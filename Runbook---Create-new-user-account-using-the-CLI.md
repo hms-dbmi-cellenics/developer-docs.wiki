@@ -8,14 +8,14 @@ Use the following bash code to create a new account:
 ```
 EMAIL=ender@wiggin.com
 USERNAME="Ender Wiggin"
-TMP_PASSWORD=$(openssl rand -base64 12) # or set any temporary password you want, ideally something not static
-COGNITO_PRODUCION_POOL= ... # get this value in aws cognito console, it's called `Pool Id`
+TMP_PASSWORD=TMP_PASSWORD="Tmp_$(date '+%Y-%m-%d')_$(openssl rand -base64 6) # or set any temporary password you want, ideally something not static
+COGNITO_PRODUCION_POOL_ID= ... # get this value in aws cognito console, it's called `Pool Id`
 
 echo ${TMP_PASSWORD}
 
 aws cognito-idp admin-create-user \
-    --user-pool-id $COGNITO_PRODUCTION_POOL  \
+    --user-pool-id "${COGNITO_PRODUCTION_POOL_ID}"  \
     --username "${EMAIL}" \
     --temporary-password "${TMP_PASSWORD}" \
-    --user-attributes "Name=email,Value=${EMAIL}" "Name=name,Value=${USERNAME}"
+    --user-attributes "Name=email,Value=${EMAIL}" "Name=name,Value=${USERNAME}" "Name=email_verified,Value=true"
 ```
