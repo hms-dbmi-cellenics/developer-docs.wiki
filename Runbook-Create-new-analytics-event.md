@@ -1,3 +1,5 @@
+# DO NOT USE THIS GUIDE AS WE ARE NOT USING GOOGLE ANALYTICS
+
 Adding a new Google Analytics front-end event requires two things:
 
 1. Adding the event to the front-end code
