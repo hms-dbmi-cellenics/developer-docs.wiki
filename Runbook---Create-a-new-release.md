@@ -4,7 +4,7 @@
 
 The releases are created by using Github's Release method. Whenever a new release is created, the CI script picks it up and deploys it into [IAC releases folder](https://github.com/biomage-ltd/iac/tree/master/releases/production). Currently, before creating a release the testing will be conducted on `develop` environment so there is no need to stage anything else. The flow to make a releases is to first test everything in `develop` and check the integration tests. Once the testing is finished, just tag all the repos to be released. In the end, apply any available migrations.
 
-1. Make sure the integration tests pass.
+1. Make sure the integration tests **for the master branch** pass. 
     a. If there are new merges since the last nightly test run the integration tests manually by:
     b. Go to https://github.com/biomage-ltd/testing/actions/workflows/run-e2e.yaml
     c. Trigger the workflow setting the branch to `master` and the environment to `staging`.
