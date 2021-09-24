@@ -10,7 +10,7 @@ The releases are created by using Github's Release method. Whenever a new releas
     3. Trigger the workflow setting the branch to `master` and the environment to `staging`.
 2. Test the `develop` environment (https://ui-default.scp-staging.biomage.net/) manually following [this document](https://docs.google.com/document/d/1i06fYeseTdjOhex-MVsdno8ReMbvksMBjIVIiZLWoWI/edit?usp=sharing)
 3. If everything is OK proceed to release 
-4. Nex steps should be done for each repo. UI repo is used as example.
+4. Next steps should be done for each repo **testing included**. UI repo is used as example.
 5. Go to https://github.com/biomage-ltd/ui/releases
 6. Click draft new release.
 7. Decide a new release number following [semantic versioning](https://semver.org/)
