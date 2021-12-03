@@ -1,32 +1,7 @@
-This page lists all essential information to help you easily set up and get started. Some of the instructions are applicable to everyone, while others are only for engineers or bioinformaticians. Please read on and complete the parts that are relevant to you.
+This page lists all essential information to help you easily set up and get started with writing code. If, at any point you have questions, feel free to ping #engineering on Slack and somebody will help you.
 
-For Everyone
-========
-
-## Set up Google account and Biomage email address
-
-We use Google’s Gsuite. You will be able to access Gmail, Google Calendar, Google Drive, Docs, Sheets, Slides, and most other services you would expect from an ordinary Google account.
-
-You should have received access to a Google account with your name and ending in biomage.net, e.g. `marcell@biomage.net`. If not, you should ask Adam (adam@biomage.net) to create one for you.
-
-## Slack
-
-You should have been invited to our Slack group at https://this-is-biomage.slack.com/ with your Biomage e-mail address. If you have not, ask Adam to invite you.
-
-## Payroll
-You should have been invited to Xero as an employee. This is where you will be able to see your upcoming payslips and submit timesheets and expense reports if necessary. If not, ask for help in #finance on Slack.
-
-For Engineers and bioinformaticians
-===============================
-
-Please follow the required setup steps below to get started with writing code. If, at any point you have questions, feel free to ping #engineering on Slack and somebody will help you.
-
-## Jira account
-You will need access to Jira. This should have been created for you and you should be able to access our Jira board:
-
-* https://biomage.atlassian.net/browse/BIOMAGE
-
-If not, ask in Slack and somebody will help you.
+# Installing dependencies 
+In order to get a working development environment run ./install-deps.sh script, stored in this repo. It will set up and install some of the dependencies and clone all repositories in the biomage-ltd space.
 
 ## Python and Node
 You will be using Python and Node to develop applications. To do this, you will need to have them installed on your computer.
@@ -58,21 +33,17 @@ Our projects are mainly developed using Visual Studio Code. To get started, you 
 * Remote - Containers (`ms-vscode-remote.remote-containers`)
 * Remote - SSH (`ms-vscode-remote.remote-ssh`)
 * YAML (`redhat.vscode-yaml`)
+* Code Coverage - https://marketplace.visualstudio.com/items?itemName=markis.code-coverage 
 
 ## GitHub
 You will need a GitHub account to start coding. Sign up for one if you don’t have one already.
 
 You must also enable two-factor authentication. This can be done under https://github.com/settings/security. You will need this in order to be added to the biomage-ltd organization.
 
-Once you have a Github account with two-factor authentication enabled, write in #engineering Slack channel, specifying your username, so that we can add you to biomage-ltd.
-
-## Code signing
-For audit purposes all commits pushed to a repository should be signed. This is **not** a requirement but highly encouraged. If you already have code signing set up with GitHub and it is working appropriately, you do not need to do this step.
-
-Otherwise, to set this up, we recommend http://krypt.co/. Follow the instructions at https://krypt.co/developers/ to get started. 
+Once you have a Github account tell us your username, so that we can add you to biomage-ltd organisation.
 
 ## Accessing AWS
-You should have been given credentials to access the Biomage AWS account. If not, make sure you ping #engineering on Slack to get this sorted. Make sure you specify your role (engineer or bioinformatician) so you get the appropriate credentials.
+You should have been given credentials to access the Biomage AWS account. If not, contact us and we will get this sorted.
 
 You will be given two sets of credentials:
 
@@ -83,29 +54,25 @@ To make sure programmatic access works properly, you have to download and instal
 
 Once done, you can configure your access credentials by following the instructions at https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html. After you are done, you should have a file saved under `~/.aws/credentials` with your keys.
 
-Engineers
-=========
 
-## Development tools
+# Cellenics development setup
+
+## Tools
 To ease development, you should install the following tools:
 
 * **Lens**: this is a tool for accessing the Kubernetes cluster. You can get it from https://k8slens.dev/.
-* **Medis**: this is a useful tool for connecting to the Redis cache we have deployed. You can get it from https://github.com/luin/medis.
 * **Stoplight Studio**: this is what we use for designing and editing our OpenAPI specs for the API. You can get it from https://stoplight.io/studio/.
 
 ## Running InfraMock
-One of the most important things to get set up before writing code is InfraMock, available under https://github.com/biomage-ltd/inframock. This will allow you to spin up a local version of our infrastructure for quick prototyping and development.
+To get the rest of the platform set up locally, follow the development and setup instructions in the README of each of these repositories following the order below:
 
-Follow the instructions in the Github README.md page for inframock to get started.
-
-
-## General development
-As a software engineer, you will be working on all parts of the project. To get started, clone each of the repositories below and follow the development and setup instructions in its README:
-
+* https://github.com/biomage-ltd/inframock
 * http://github.com/biomage-ltd/ui
 * http://github.com/biomage-ltd/api
 * http://github.com/biomage-ltd/worker
+* http://github.com/biomage-ltd/pipeline
 
-When all of the above, as well as InfraMock is running, you should be able to use the platform as if it was deployed in the cloud.
+When all of the above is running, you should be able to use the platform as if it was deployed in the cloud.
 
 During development, you will be using VS Code and the workspace specified. **Make sure you have the workspace, and not the folder open.** The workspace contains important default settings that ensure consistency across development environments.
+
