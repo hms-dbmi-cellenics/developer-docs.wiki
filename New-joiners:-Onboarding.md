@@ -1,4 +1,4 @@
-This page lists all essential information to help you easily set up and get started with writing code. If, at any point you have questions, feel free to ping #engineering on Slack and somebody will help you.
+This page lists all essential information to help you easily set up and get started with writing code. If, at any point you have questions, contact one of the core Biomage team and they will help!
 
 # Installing dependencies 
 In order to get a working development environment run ./install-deps.sh script, stored in this repo. It will set up and install some of the dependencies and clone all repositories in the biomage-ltd space.
