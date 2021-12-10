@@ -1,7 +1,7 @@
 This page lists all essential information to help you easily set up and get started with writing code. If, at any point you have questions, contact someone from the Biomage core team and we will help!
 
 # Installing dependencies 
-In order to get a working development environment run ./install-deps.sh script, stored in this repo. It will set up and install some of the dependencies and clone all repositories in the biomage-ltd space.
+In order to get a working development environment run [this script](https://github.com/biomage-ltd/developer-docs/blob/master/install-deps.sh). It will set up and install some of the dependencies and clone all repositories in the biomage-ltd space.
 
 ## Python and Node
 You will be using Python and Node to develop applications. To do this, you will need to have them installed on your computer.
