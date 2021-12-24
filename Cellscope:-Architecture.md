@@ -1,7 +1,7 @@
 This page explains in high level detail what the main components of Cellscope are and the architecture of each of its modules.
 
 # Main Components
-Cellscope runs fully in the cloud and is built on top of AWS services. Here are its main parts:
+Cellenics runs fully in the cloud and is built on top of AWS services. Here are its main parts:
 
 - [UI](https://github.com/biomage-ltd/ui), where is the code for the user interface. 
 - [API](https://github.com/biomage-ltd/api).
