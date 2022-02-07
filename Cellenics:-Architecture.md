@@ -1,6 +1,9 @@
 This page is a high level overview of the architecture and main components of Cellenics - an open-source cloud based web platform for Single Cell RNA sequencing analysis.
 
 # Main modules and their architecture
+Here is the main diagram that shows all resources that are part of Cellenics and their connection and interaction with other modules:
+![Main diagram]https://github.com/hms-dbmi-cellenics/developer-docs/blob/master/diagrams/MainDiagram.png
+
 Cellenics is composed of 4 modules:
 1. Data Management
 Management of existing experiments and creating new ones.
