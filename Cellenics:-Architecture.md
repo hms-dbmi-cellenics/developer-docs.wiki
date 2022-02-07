@@ -3,7 +3,7 @@ This page is a high level overview of the architecture and main components of Ce
 # Main modules and their architecture
 Here is the main diagram that shows all resources that are part of Cellenics and their connection and interaction with other modules:
 
-![Main diagram]https://github.com/hms-dbmi-cellenics/developer-docs/blob/master/diagrams/MainDiagram.png
+![Main diagram](https://github.com/hms-dbmi-cellenics/developer-docs/blob/master/diagrams/MainDiagram.png)
 
 Cellenics is composed of 4 modules:
 1. Data Management
