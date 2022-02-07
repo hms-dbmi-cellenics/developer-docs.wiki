@@ -11,6 +11,7 @@ Explore the data post-filtering, providing several highly interactive plots like
 4. Plots and Tables
 Configure and export plots and figures depicting the researcher’s findings.
 
+Each of the diagrams below shows the resources used for each module and the flow for an example task requested by an authenticated and authorised user within the respective module. 
 
 ### Data Management
 
