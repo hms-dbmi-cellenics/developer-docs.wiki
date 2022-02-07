@@ -1,4 +1,4 @@
-This page explains in high level detail what the main components of Cellscope are and the architecture of each of its modules.
+This page explains in high level detail what the main components of Cellenics are and the architecture of each of its modules.
 
 # Main Components
 Cellenics runs fully in the cloud and is built on top of AWS services. Here are its main parts:
