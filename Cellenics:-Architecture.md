@@ -38,11 +38,12 @@ The UI, API, worker and the pipeline are all deployed to Kubernetes as Helm char
 #### UI
 
 The Cellenics front end code is written in React, redux and uses the [Ant Design](https://ant.design/) component framework, [Vega](https://vega.github.io/vega/docs) and a scatterplot component borrowed by [Vitessce](https://github.com/hubmapconsortium/vitessce). It communicates with the API via http requests (fetch cell sets) or web socket events (give me an embedding for clusters X and Y).
-The UI has an in-browser cache (we use [localforage](https://github.com/localForage/localForage)) to store analysis task results returned from the backend. Each result is kept in the browser cache for 12 hours.
+The UI has an in-browser cache (we use [localforage](https://github.com/localForage/localForage)) to store analysis task results returned from the backend. The UI handles user authentication.
 
 #### API
 
-The API is written in Node.js and uses Express, a web application framework with very good support for event-driven applications. The API does “simple” tasks itself: these are tasks that do not require significant memory resources, for example:
+The API is written in Node.js and uses Express service that stays in the middle between the UI and the backends and the Data Model. 
+Authorises each request it receives using a Nodejs authoriser module. The also API computes “simple” tasks like:
 - getting data from DynamoDB or the S3 buckets
 - submitting “heavyweight” tasks (tasks that involve manipulation of the single cell count matrix file) to one of the backends. 
 - creating SQS queues
