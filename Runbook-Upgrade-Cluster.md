@@ -20,8 +20,9 @@ There are two steps to perform when updating EKS/APIs.
 4. Modify the infrastructure deployment script to only deploy changes to staging. 
 5. Complete the update steps detailed below for the staging environment.
 6. After having upgraded the staging cluster, re-deploy the staging cluster to make sure the script works and all resources have been correctly updated.
+7. If everything looks good, enable do the same for production.
 
-** This step is required because, even if we update the yaml files, Helm releases manifests (with the version, etc...) are store in the cluster as `Secret` or `ConfigMap`s. When helm, through the pod `helm-operator`, receives the command to update a release, it computes the `diff` between old and newer version. The problem is that once you update the yaml to the new version, `helm-operator` no longer knows how to parse the old release stored in the cluster because the schema has changed (due to how the `go` language is designed) so it fails. Use `mapkubeapis` to update the versions of any Helm release before the migration.
+** This step is required because, even if we update the yaml files, Helm releases manifests (with the version, etc...) are store in the cluster as `Secret` or `ConfigMap`s. When helm, through the pod `helm-operator`, receives the command to update a release, it computes the `diff` between old and newer version. The problem is that once you update the yaml to the new version, `helm-operator` no longer knows how to parse the old release stored in the cluster because the schema has changed (due to how the `go` language is designed) so it fails. Use `mapkubeapis` to update the versions of any Helm release before the migration. You'll have to do it for everything that's installed with `helm` and also `api`, `ui`, `pipeline`, `worker`; e.g. `helm mapkubeapis api --namespace api-default`
 
 ## Steps
 
@@ -31,3 +32,9 @@ There are two steps to perform when updating EKS/APIs.
    a. You can get the nodegroup name with: `aws eks list-nodegroups --cluster-name=biomage-production`
    b. The kubernetes version should be the one you just upgraded to.
 4. At this point, all the cluster nodes should be upgraded to the new version but the fargate nodes probably will not. Fargate nodes will updated automatically when they are empty. However, pods using them will prevent that from happening. In staging, you can just delete nodes but **do not delete them in production** because it will cause user pipelines / workers to fail suddenly.
+
+## FAQs
+
+* What happens if Step 2. fails and only some of the nodes are upgraded to the new version?
+  * This is the possible worst scenario and, according to aws, it can't happen. However, it happened. In this situation the cloudformation stack will be in rollback state. However, it won't be able to roll back because upgrading the cluster nodes is an **irrevesible** process. This means that the infrastructure will be stuck in an inconsistent state with no way out. The only solution is to re-deploy the whole cluster. This is why `Prerequisites` are designed to make sure that the script to deploy the infrastructure works in staging before risking the upgrade to production.
+
