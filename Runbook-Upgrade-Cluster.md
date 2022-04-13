@@ -4,6 +4,25 @@ Guide: https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html
 
 **Requirements**: The Kubernetes minor version of the managed and Fargate nodes in your cluster must be the same as the version of your control plane's current version before you update your control plane to a new Kubernetes version.
 
+## Prerequisites 
+
+Check if the new EKS version has any deprecations, feature removals, or anything that requires changes to be made before migration. For example, version 1.22 deprecated many APIS (https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22).
+
+There are two steps to perform when updating EKS/APIs.
+1. Go over all the yaml cloud formation files in (at least):
+  * `iac/cf`
+  * `iac/infra`
+  * `iac/charts`
+  * `worker/chart-infra`
+  * `pipeline/chart-infra`
+2. Update any deprecated resources. There are a number of CLI utilities that can help with this (by making automatic migrations, linting resulting files, or making dry-runs with `eksctl`/`kubectl`)
+3. Update manifests already in cluster with `mapkubeapis` ([link](https://helm.sh/docs/topics/kubernetes_apis/#updating-api-versions-of-a-release-manifest)) **
+4. Modify the infrastructure deployment script to only deploy changes to staging. 
+5. Complete the update steps detailed below for the staging environment.
+6. After having upgraded the staging cluster, re-deploy the staging cluster to make sure the script works and all resources have been correctly updated.
+
+** This step is required because, even if we update the yaml files, Helm releases manifests (with the version, etc...) are store in the cluster as `Secret` or `ConfigMap`s. When helm, through the pod `helm-operator`, receives the command to update a release, it computes the `diff` between old and newer version. The problem is that once you update the yaml to the new version, `helm-operator` no longer knows how to parse the old release stored in the cluster because the schema has changed (due to how the `go` language is designed) so it fails. Use `mapkubeapis` to update the versions of any Helm release before the migration.
+
 ## Steps
 
 1. Go to aws/eks dashboard.
