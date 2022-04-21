@@ -34,10 +34,14 @@ Follos these steps to update EKS/APIs.
 
 ** NOTE ** these steps should only be used if the new version does not introduce any breaking changes. Always follow the steps in "Complete Cluster Upgrade".
 
+These steps should be done for each cluster (i.e. staging & production). In this guide we will assume:
+* Cluster: `staging`
+* New version`1.22`.
+
 1. Go to aws/eks dashboard.
 2. Click update cluster and wait for it to finish.
-3. Run `eksctl upgrade nodegroup --name=nodegroup-post-scaling-x86-v2 --cluster=biomage-production --kubernetes-version=1.19`.
-   a. You can get the nodegroup name with: `aws eks list-nodegroups --cluster-name=biomage-production`
+3. Run `eksctl upgrade nodegroup --name=nodegroup-post-scaling-x86-v2 --cluster=biomage-staging --kubernetes-version=1.22`.
+   a. You can get the nodegroup name with: `aws eks list-nodegroups --cluster-name=biomage-staging`
    b. The kubernetes version should be the one you just upgraded to.
 4. At this point, all the cluster nodes should be upgraded to the new version but the fargate nodes probably will not. Fargate nodes will be updated automatically when they are empty. However, pods using them will prevent that from happening. In staging, you can just delete nodes but **do not delete them in production** because it will cause user pipelines / workers to fail suddenly.
 
