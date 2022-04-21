@@ -4,9 +4,9 @@ Guide: https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html
 
 **Requirements**: The Kubernetes minor version of the managed and Fargate nodes in your cluster must be the same as the version of your control plane's current version before you update your control plane to a new Kubernetes version.
 
-## Prerequisites 
+## Complete Cluster Upgrade  
 
-Check if the new EKS version has any deprecations, feature removals, or anything that requires changes to be made before migration. For example, version 1.22 deprecated many APIS (https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22).
+Check if the new EKS version has any deprecations, feature removals, or anything that requires changes to be made before migration. For example, version 1.22 deprecated many APIS (https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22). If there are now deprecations, or any yaml migrations, proceed to "Basic Cluster Upgrade". **Note** even if old APIs are not being deprecated it's recommended to upgrade dependencies that will be deprecated in the future as soon as possible to avoid running into breaking changes when upgrading.
 
 Follos these steps to update EKS/APIs.
 1. Go over all the yaml cloud formation files in (at least):
@@ -20,13 +20,15 @@ Follos these steps to update EKS/APIs.
 4. Modify the infrastructure deployment script to only deploy changes to staging. At the time of writing (2022/04/21), this is done by:
   * Change the **TWO** occurrences of `environment: ['staging', 'production']` into `environment: ['production']` in [deploy-infra.yaml](https://github.com/hms-dbmi-cellenics/iac/blob/master/.github/workflows/deploy-infra.yaml) so the scripts runs only for staging.
   * You can either commit that temporarily to the master brunch and run it from there, or commit it to a new branch and then select which branch to run the workflow from in the "run workflow" section.
-5. Complete the update steps detailed below for the staging environment.
+5. Perform the steps in "Basic Cluster upgrade"
 6. After having upgraded the staging cluster, re-deploy the staging cluster to make sure the script works and all resources have been correctly updated. **Note** make sure you change any script if necessary to avoid re-deploying production.
-7. If everything looks good, enable do the same for production.
+7. If everything looks good, repeat the steps for production (remember to re-enable production that was removed in step 4).
 
 ** This step is required because, even if we update the yaml files, Helm releases manifests (with the version, etc...) are stored in the cluster as `Secret` or `ConfigMap`s. When helm, through the pod `helm-operator`, receives the command to update a release, it computes the `diff` between older and newer versions. The problem is that once you update the yaml to the new version, `helm-operator` no longer knows how to parse the old release stored in the cluster because the schema has changed (due to how the `go` language is designed) so it fails. Use `mapkubeapis` to update the versions of any Helm release before the migration. You'll have to do it for everything that's installed with `helm` and also `api`, `ui`, `pipeline`, `worker`; e.g. `helm mapkubeapis api --namespace api-default`
 
-## Steps
+## Basic Cluster Upgrade
+
+** NOTE ** these steps should only be used if the new version does not introduce any breaking changes. Always follow the steps in "Complete Cluster Upgrade".
 
 1. Go to aws/eks dashboard.
 2. Click update cluster and wait for it to finish.
@@ -34,6 +36,8 @@ Follos these steps to update EKS/APIs.
    a. You can get the nodegroup name with: `aws eks list-nodegroups --cluster-name=biomage-production`
    b. The kubernetes version should be the one you just upgraded to.
 4. At this point, all the cluster nodes should be upgraded to the new version but the fargate nodes probably will not. Fargate nodes will be updated automatically when they are empty. However, pods using them will prevent that from happening. In staging, you can just delete nodes but **do not delete them in production** because it will cause user pipelines / workers to fail suddenly.
+
+
 
 ## FAQs
 
