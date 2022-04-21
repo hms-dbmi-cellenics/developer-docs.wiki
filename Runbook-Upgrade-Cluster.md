@@ -8,7 +8,7 @@ Guide: https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html
 
 Check if the new EKS version has any deprecations, feature removals, or anything that requires changes to be made before migration. For example, version 1.22 deprecated many APIS (https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22).
 
-There are two steps to perform when updating EKS/APIs.
+Follos these steps to update EKS/APIs.
 1. Go over all the yaml cloud formation files in (at least):
   * `iac/cf`
   * `iac/infra`
@@ -17,7 +17,9 @@ There are two steps to perform when updating EKS/APIs.
   * `pipeline/chart-infra`
 2. Update any deprecated resources. There are a number of CLI utilities that can help with this (by making automatic migrations, linting resulting files, or making dry-runs with `eksctl`/`kubectl`)
 3. Update manifests already in cluster with `mapkubeapis` ([link](https://helm.sh/docs/topics/kubernetes_apis/#updating-api-versions-of-a-release-manifest)) **
-4. Modify the infrastructure deployment script to only deploy changes to staging. 
+4. Modify the infrastructure deployment script to only deploy changes to staging. At the time of writing (2022/04/21), this is done by:
+  * Change the **TWO** occurrences of `environment: ['staging', 'production']` into `environment: ['production']` in [deploy-infra.yaml](https://github.com/hms-dbmi-cellenics/iac/blob/master/.github/workflows/deploy-infra.yaml) so the scripts runs only for staging.
+  * You can either commit that temporarily to the master brunch and run it from there, or commit it to a new branch and then select which branch to run the workflow from in the "run workflow" section.
 5. Complete the update steps detailed below for the staging environment.
 6. After having upgraded the staging cluster, re-deploy the staging cluster to make sure the script works and all resources have been correctly updated. **Note** make sure you change any script if necessary to avoid re-deploying production.
 7. If everything looks good, enable do the same for production.
