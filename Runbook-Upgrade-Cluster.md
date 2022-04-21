@@ -2,11 +2,15 @@
 
 Guide: https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html
 
-**Requirements**: The Kubernetes minor version of the managed and Fargate nodes in your cluster must be the same as the version of your control plane's current version before you update your control plane to a new Kubernetes version.
+**Requirements**: The Kubernetes minor version of the managed and Fargate nodes in your cluster must be the same as the version of your control plane's current version before you update your control plane to a new Kubernetes version. 
+* The control plane version can be checked only in [aws/eks](https://eu-west-1.console.aws.amazon.com/eks/). 
+* The fargate nodes version can be checked in `Lens -> Nodes`.
 
 ## Complete Cluster Upgrade  
 
 Check if the new EKS version has any deprecations, feature removals, or anything that requires changes to be made before migration. For example, version 1.22 deprecated many APIS (https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22). If there are now deprecations, or any yaml migrations, proceed to "Basic Cluster Upgrade". **Note** even if old APIs are not being deprecated it's recommended to upgrade dependencies that will be deprecated in the future as soon as possible to avoid running into breaking changes when upgrading.
+
+**Recommendation** perform the cluster upgrade in a time where it's not being heavily used. The upgrade process drains old cluster nodes in order to remove them once the updated ones are up and running. If a node is under heavy usage the drain might fail and the upgrade will timeout leading into FAQ 1.
 
 Follos these steps to update EKS/APIs.
 1. Go over all the yaml cloud formation files in (at least):
@@ -41,6 +45,6 @@ Follos these steps to update EKS/APIs.
 
 ## FAQs
 
-* What happens if Step 2. fails and only some of the nodes are upgraded to the new version?
+1. What happens if "Basic Cluster Upgrade" Step 3. fails and only some of the nodes are upgraded to the new version?
   * This is the possible worst scenario and, according to aws, it can't happen. However, it happened. In this situation, the cloudformation stack will be in a rollback state. However, it won't be able to roll back because upgrading the cluster nodes is an **irreversible** process. This means that the infrastructure will be stuck in an inconsistent state with no way out. The only solution is to re-deploy the whole cluster. This is why `Prerequisites` are designed to make sure that the script to deploy the infrastructure works in staging before risking the upgrade to production.
 
