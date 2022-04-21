@@ -39,7 +39,7 @@ These steps should be done for each cluster (i.e. staging & production). In this
 * New version`1.22`.
 
 1. Go to aws/eks dashboard.
-2. Click update cluster and wait for it to finish.
+2. Click update cluster button in `biomage-staging cluster` and wait for it to finish (the button is only visible when new updates are available).
 3. Run `eksctl upgrade nodegroup --name=nodegroup-post-scaling-x86-v2 --cluster=biomage-staging --kubernetes-version=1.22`.
    a. You can get the nodegroup name with: `aws eks list-nodegroups --cluster-name=biomage-staging`
    b. The kubernetes version should be the one you just upgraded to.
