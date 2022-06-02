@@ -37,7 +37,7 @@ It appears that the sync timeout for us is caused by not properly deleting old i
   finalizers:
     - group.ingress.k8s.aws/staging
 ```
-4. Delete finalizers and everything inside finalizers. 
+4. Delete finalizers and everything inside finalizers (basically the whole block given as example above). Click "save & close".
 5. Delete the `503-for-pending-subscriptions` ingress resource.
 6. In Lens, go to deployments, find “aws-load-balancer-controller“. Delete it.
 7. Go to iac, in Github actions. Trigger “Deploy Biomage Infrastructure“. Be careful to trigger the workflow only for the environment where the problem occurs in (staging or production). Trigger this workflow using the configure option.
