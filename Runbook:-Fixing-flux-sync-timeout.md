@@ -37,7 +37,7 @@ It appears that the sync timeout for us is caused by not properly deleting old i
   finalizers:
     - group.ingress.k8s.aws/staging
 ```
-4. Delete the key finalizers, including its values, and then save your changes.
+4. Delete the key `finalizers`, including its values, and then save your changes.
 This step is key to make sure that all deletions afterwards can finish successfully.
 5. Delete the `503-for-pending-subscriptions` ingress resource.
 6. In Lens, go to deployments, find “aws-load-balancer-controller“. Delete it.
