@@ -34,9 +34,10 @@ The main components of Cellenics are:
 
 - [UI](https://github.com/biomage-ltd/ui), the Cellenics front end code. 
 - [API](https://github.com/biomage-ltd/api), the project that orchestrates the communication between the front end, the backends and the Data Model.
-- [worker](https://github.com/biomage-ltd/worker), the backend for the Data Exploration and Plots and Tables modules.
-- [pipeline](https://github.com/biomage-ltd/pipeline), the backend for the Data Processing module.
-- [iac](https://github.com/biomage-ltd/iac), where we host all infrastructure used for running Cellenics.
+- [worker](https://github.com/hms-dbmi-cellenics/worker), the backend for the Data Exploration and Plots and Tables modules.
+- [pipeline](https://github.com/hms-dbmi-cellenics/pipeline), the backend for the Data Processing module.
+- [iac](https://github.com/hms-dbmi-cellenics/iac), where we host all infrastructure used for running Cellenics.
+- [releases](https://github.com/hms-dbmi-cellenics/releases), where we host the Helm Releases to be picked up by Flux.
 
 The UI, API, worker and the pipeline are all deployed to Kubernetes as Helm charts.
 
@@ -87,6 +88,6 @@ This is an AWS managed publish-subscribe topic that is used for returning pipeli
 
 SQS is an AWS managed FIFO queue. It gets deployed dynamically by the API and gets deleted by a resource cleaner that is running in our AWS account. SQS is used for submitting single cell analysis tasks to the worker.
 
-#### DynamoDB
+#### RDS
 
-This is a key-value store that holds state, for example the user's experiments details. We don’t have a particular schema of what and how will get stored in that database. We are currently migrating away from DynamoDB and moving into an SQL Data Model.
+This is a PostgreSQL database managed by AWS. We store all our customer data here.
