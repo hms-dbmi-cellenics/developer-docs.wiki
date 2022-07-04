@@ -3,7 +3,7 @@ After running fluxctl sync, you get a timeout error like in the lines below:
 
 ```
 Run fluxctl sync --k8s-fwd-ns flux --context arn:aws:eks:eu-west-1:***:cluster/biomage-staging
-Synchronizing with ssh://git@github.com/hms-dbmi-cellenics/iac
+Synchronizing with ssh://git@github.com/hms-dbmi-cellenics/releases
 Failed to complete sync job (ID "fce7e817-4ed1-b43b-6aaa-25b80cdfc04b")
 Error: timeout
 Run 'fluxctl sync --help' for usage.
