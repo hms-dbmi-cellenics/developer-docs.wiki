@@ -10,7 +10,7 @@ Create user accounts using the `biomage account create-user-list` utility. To do
 1. Prepare the CSV containing the list of workshop users. Usually this comes from a Google docs registraion.
 2. Create a new CSV file containng the full name of the users in the first column, and email in the 2nd column:
 
-| Arthur Dent | arthur.dent@galaxy.com |
+Arthur Dent,arthur.dent@galaxy.com
 
 3. Run `biomage account create-user-list -i production --user_list <path/to/input.csv>. The command will output another file in the same directory as `input.csv` named `input.csv.out`. This file contains the password that's used for the user accounts in the last column.
 4. Copy the password back into the source (e.g. Google Docs), taking care that the users and passwords match up. Users with existing accounts will contain "Already have an account" in the password column.
